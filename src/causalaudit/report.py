@@ -193,6 +193,68 @@ def _fig_itt_vs_late(inf: dict[str, Any], out: Path) -> None:
     plt.close(fig)
 
 
+def _fig_synthetic_control(quasi: dict[str, Any], out: Path) -> None:
+    """Two-panel Abadie Prop 99 Synthetic Control plot: CA vs Synthetic CA, and gap vs placebos."""
+    sc = quasi["synthetic_control_prop99"]
+    yrs = sc["years"]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
+    ax = axes[0]
+    ax.plot(yrs, sc["california"], color="#111827", lw=2.3, label="California (actual)")
+    ax.plot(yrs, sc["synthetic_california"], color="#2563eb", ls="--", lw=2.1, label="Synthetic California")
+    ax.axvline(sc["intervention_year"], color="#dc2626", ls=":", lw=1.4, label="Prop 99 (1989)")
+    ax.set_ylabel("Cigarette sales (packs/capita)")
+    ax.set_xlabel("Year")
+    ax.set_title(f"Synthetic Control (pre-RMSE = {sc['pre_rmse']:.2f})", fontweight="bold")
+    ax.legend(fontsize=8.5)
+
+    ax2 = axes[1]
+    for p in sc["well_matched_placebos_for_plot"]:
+        ax2.plot(yrs, p["gaps"], color="#94a3b8", lw=0.9, alpha=0.55)
+    ax2.plot(yrs, sc["gap"], color="#dc2626", lw=2.3, label=f"California (avg post = {sc['avg_post_gap_packs_per_capita']:.1f})")
+    ax2.axhline(0, color="#111827", lw=0.9)
+    ax2.axvline(sc["intervention_year"], color="#dc2626", ls=":", lw=1.4)
+    ax2.set_ylabel("Gap (Actual - Synthetic)")
+    ax2.set_xlabel("Year")
+    ax2.set_title(f"In-Space Placebo Check (p = {sc['placebo_p_value_rmspe']:.4f})", fontweight="bold")
+    ax2.legend(fontsize=8.5, loc="lower left")
+
+    fig.suptitle("California Proposition 99 Tobacco Tax (Abadie et al., 2010)", fontsize=12, fontweight="bold", y=1.02)
+    fig.tight_layout()
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+
+
+def _fig_rdd_mlda(quasi: dict[str, Any], out: Path) -> None:
+    """Plot Sharp RDD on Carpenter & Dobkin (2009) US MLDA age-21 mortality discontinuity."""
+    rd = quasi["rdd_mlda_age21"]
+    pts = rd["points"]
+    ages = np.array([p["agecell"] for p in pts], dtype=float)
+    mort = np.array([p["mortality_all"] for p in pts], dtype=float)
+    main = rd["main_estimate"]
+
+    fig, ax = plt.subplots(figsize=(7.8, 4.2))
+    left = ages < 21.0
+    right = ages >= 21.0
+    ax.scatter(ages[left], mort[left], color="#2563eb", alpha=0.85, s=34, label="Age < 21")
+    ax.scatter(ages[right], mort[right], color="#dc2626", alpha=0.85, s=34, label="Age >= 21")
+    for mask, color in ((left, "#1d4ed8"), (right, "#b91c1c")):
+        coef = np.polyfit(ages[mask], mort[mask], 1)
+        xs = np.linspace(ages[mask].min(), ages[mask].max(), 40)
+        ax.plot(xs, np.polyval(coef, xs), color=color, lw=2.0)
+    ax.axvline(21.0, color="#111827", ls="--", lw=1.2, label="Legal drinking age = 21")
+    ax.set_xlabel("Age (years)")
+    ax.set_ylabel("All-cause mortality per 100,000")
+    ax.set_title(
+        f"Sharp RDD at Age 21: +{main['tau']:.2f} deaths/100k (95% CI [{main['ci_low']:.2f}, {main['ci_high']:.2f}], h={main['bandwidth']})",
+        fontweight="bold",
+        fontsize=10.5,
+    )
+    ax.legend(fontsize=8.5, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+
+
 def _img_data_uri(path: Path) -> str:
     b64 = base64.b64encode(path.read_bytes()).decode("ascii")
     return f"data:image/png;base64,{b64}"
@@ -281,7 +343,9 @@ def _build_readme(audit: dict[str, Any], inf: dict[str, Any], uplift: dict[str, 
 
     return f"""# CausalAudit
 
-Real-experiment auditing, causal inference, sequential testing, and from-scratch uplift modeling benchmarked on two public randomized controlled trials:
+[![CI](https://github.com/vijaykrishna11/causal-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/vijaykrishna11/causal-audit/actions/workflows/ci.yml)
+
+Real-experiment auditing, causal inference, sequential testing, quasi-experimental methods, and from-scratch uplift modeling benchmarked on real public datasets:
 
 - **Criteo Uplift v2.1** (**{audit['criteo']['total_rows']:,}** rows, real ad-tech RCT with one-sided non-compliance)
 - **Hillstrom MineThatData E-Mail Analytics** (**{audit['hillstrom']['total_rows']:,}** rows, 3-arm retail RCT with 99.1% zero-inflated revenue)
@@ -365,7 +429,7 @@ Across 12 subgroup tests (2 arms × 3 channels × 2 outcomes): **{hmt['raw_rejec
 
 ![Decile calibration](results/figures/decile_calibration.png)
 
----
+""" + _quasi_readme_section() + """---
 
 ## Quick Start
 
@@ -385,16 +449,16 @@ make docker-run
 Artifacts produced under `results/`:
 - `results/report.html` — self-contained HTML report with embedded charts
 - `results/decision_memo.md` — stakeholder ship/hold/target memo
-- `results/sql_readout.json`, `results/audit_results.json`, `results/inference_results.json`, `results/uplift_results.json`, `results/data_manifest.json`
+- `results/sql_readout.json`, `results/audit_results.json`, `results/inference_results.json`, `results/uplift_results.json`, `results/quasi_results.json`, `results/data_manifest.json`
 
 ## What This Project Deliberately Does Not Claim
 
 - **Not a live production experimentation platform.** There is no live traffic router, telemetry collector, or online user-hashing service here.
-- **No causal claims beyond the identification assumptions.** IV/LATE assumes exclusion restriction and monotonicity; Criteo's anonymized covariates exhibit small residual arm shifts at n = 13.98M.
-- **No quasi-experimental observational methods (DiD / synthetic control / RDD)** yet in v0.1.
+- **No causal claims beyond the identification assumptions.** IV/LATE assumes exclusion restriction and monotonicity; Criteo's anonymized covariates exhibit small residual arm shifts at n = 13.98M; DiD assumes parallel trends; Synthetic Control assumes no unmodeled California-specific shocks after 1989; RDD identifies a local effect right at the age-21 cutoff.
 - **Raw datasets are not committed** (`data/` is gitignored). Attribution:
   - Diemert, Betlei, Renaudin, Amini (2018), *A Large Scale Benchmark for Uplift Modeling*, AdKDD. Downloaded via Hugging Face mirror (`criteo/criteo-uplift`).
   - Kevin Hillstrom (2008), *MineThatData E-Mail Analytics and Data Mining Challenge*.
+  - Abadie, Diamond, Hainmueller (2010), *Synthetic Control Methods for Comparative Case Studies*, JASA (`smoking.csv`); Carpenter & Dobkin (2009), *The Effect of Alcohol Consumption on Mortality*, AEJ (`drinking.csv`); Facure *Causal Inference for the Brave and True* (`billboard_impact.csv`).
 """
 
 
@@ -479,6 +543,32 @@ def _build_html(audit: dict[str, Any], inf: dict[str, Any], uplift: dict[str, An
 """
 
 
+def _quasi_readme_section() -> str:
+    qpath = RESULTS_DIR / "quasi_results.json"
+    if not qpath.exists():
+        return ""
+    q = _load_json("quasi_results.json")
+    db = q["did_billboard"]
+    sc = q["synthetic_control_prop99"]
+    rd = q["rdd_mlda_age21"]
+    rm = rd["main_estimate"]
+    bw_rows = " · ".join(f"`h={r['bandwidth']}`: +{r['tau']:.2f}" for r in rd["bandwidth_sensitivity"])
+    pl_rows = " · ".join(f"age {r['cutoff']:.0f}: {r['tau']:+.2f} (`p={r['p_value']:.2f}`)" for r in rd["placebo_cutoffs"])
+    return f"""### 6. Quasi-Experimental Observational Methods (DiD, Synthetic Control, Sharp RDD)
+
+| Method | Dataset | Estimate (95% CI) | Robustness / Diagnostic |
+|---|---|---|---|
+| **2×2 DiD** | Porto Alegre billboard (`billboard_impact.csv`, n={db['n_rows']:,}) | **{db['att']:+.2f}** ([{db['ci_low']:+.2f}, {db['ci_high']:+.2f}], `p={db['p_value']:.4f}`) | Not significant at 5%; baseline gap (`ctrl_pre={db['means']['ctrl_pre']:.1f}` vs `treat_pre={db['means']['treat_pre']:.1f}`) |
+| **Synthetic Control** | California Prop 99 (`smoking.csv`, {sc['n_states']} states × {sc['n_years']} yrs) | **{sc['avg_post_gap_packs_per_capita']:.2f} packs/capita** (vs naive DiD `{sc['naive_did_comparison']['att']:.2f}`) | Pre-RMSE `{sc['pre_rmse']:.2f}`, post/pre ratio `{sc['post_over_pre_rmspe_ratio']:.1f}×`, in-space placebo `p={sc['placebo_p_value_rmspe']:.4f}` |
+| **Sharp RDD** | US MLDA age 21 (`drinking.csv`, Carpenter & Dobkin 2009) | **+{rm['tau']:.2f} deaths/100k** ([{rm['ci_low']:.2f}, {rm['ci_high']:.2f}], `p={rm['p_value']:.2e}`) | Bandwidths: {bw_rows} · Placebos: {pl_rows} |
+
+![Synthetic Control Prop 99](results/figures/synthetic_control.png)
+
+![Sharp RDD MLDA Age 21](results/figures/rdd_mlda.png)
+
+"""
+
+
 def generate_all_reports() -> dict[str, str]:
     """Generate all figures, decision_memo.md, report.html, and README.md from JSON artifacts."""
     ensure_dirs()
@@ -491,6 +581,10 @@ def generate_all_reports() -> dict[str, str]:
     _fig_sequential_aa(inf["sequential_aa_audit"], FIGURES_DIR / "sequential_aa.png")
     _fig_qini_curves(uplift, FIGURES_DIR / "qini_curves.png")
     _fig_decile_calibration(uplift, FIGURES_DIR / "decile_calibration.png")
+    if (RESULTS_DIR / "quasi_results.json").exists():
+        quasi = _load_json("quasi_results.json")
+        _fig_synthetic_control(quasi, FIGURES_DIR / "synthetic_control.png")
+        _fig_rdd_mlda(quasi, FIGURES_DIR / "rdd_mlda.png")
 
     memo_path = RESULTS_DIR / "decision_memo.md"
     memo_path.write_text(_build_decision_memo(audit, inf, uplift), encoding="utf-8")

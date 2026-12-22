@@ -1,6 +1,8 @@
 # CausalAudit
 
-Real-experiment auditing, causal inference, sequential testing, and from-scratch uplift modeling benchmarked on two public randomized controlled trials:
+[![CI](https://github.com/vijaykrishna11/causal-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/vijaykrishna11/causal-audit/actions/workflows/ci.yml)
+
+Real-experiment auditing, causal inference, sequential testing, quasi-experimental methods, and from-scratch uplift modeling benchmarked on real public datasets:
 
 - **Criteo Uplift v2.1** (**13,979,592** rows, real ad-tech RCT with one-sided non-compliance)
 - **Hillstrom MineThatData E-Mail Analytics** (**64,000** rows, 3-arm retail RCT with 99.1% zero-inflated revenue)
@@ -104,6 +106,18 @@ Across 12 subgroup tests (2 arms × 3 channels × 2 outcomes): **11** raw `p < 0
 
 ![Decile calibration](results/figures/decile_calibration.png)
 
+### 6. Quasi-Experimental Observational Methods (DiD, Synthetic Control, Sharp RDD)
+
+| Method | Dataset | Estimate (95% CI) | Robustness / Diagnostic |
+|---|---|---|---|
+| **2×2 DiD** | Porto Alegre billboard (`billboard_impact.csv`, n=4,600) | **+6.52** ([-1.80, +14.85], `p=0.1243`) | Not significant at 5%; baseline gap (`ctrl_pre=171.6` vs `treat_pre=46.0`) |
+| **Synthetic Control** | California Prop 99 (`smoking.csv`, 39 states × 31 yrs) | **-19.51 packs/capita** (vs naive DiD `-27.35`) | Pre-RMSE `1.66`, post/pre ratio `12.4×`, in-space placebo `p=0.0769` |
+| **Sharp RDD** | US MLDA age 21 (`drinking.csv`, Carpenter & Dobkin 2009) | **+9.29 deaths/100k** ([6.21, 12.36], `p=3.30e-09`) | Bandwidths: `h=0.75`: +9.46 · `h=1.0`: +9.70 · `h=1.5`: +9.29 · `h=2.0`: +8.38 · Placebos: age 20: +0.71 (`p=0.74`) · age 22: -0.16 (`p=0.93`) |
+
+![Synthetic Control Prop 99](results/figures/synthetic_control.png)
+
+![Sharp RDD MLDA Age 21](results/figures/rdd_mlda.png)
+
 ---
 
 ## Quick Start
@@ -124,13 +138,13 @@ make docker-run
 Artifacts produced under `results/`:
 - `results/report.html` — self-contained HTML report with embedded charts
 - `results/decision_memo.md` — stakeholder ship/hold/target memo
-- `results/sql_readout.json`, `results/audit_results.json`, `results/inference_results.json`, `results/uplift_results.json`, `results/data_manifest.json`
+- `results/sql_readout.json`, `results/audit_results.json`, `results/inference_results.json`, `results/uplift_results.json`, `results/quasi_results.json`, `results/data_manifest.json`
 
 ## What This Project Deliberately Does Not Claim
 
 - **Not a live production experimentation platform.** There is no live traffic router, telemetry collector, or online user-hashing service here.
-- **No causal claims beyond the identification assumptions.** IV/LATE assumes exclusion restriction and monotonicity; Criteo's anonymized covariates exhibit small residual arm shifts at n = 13.98M.
-- **No quasi-experimental observational methods (DiD / synthetic control / RDD)** yet in v0.1.
+- **No causal claims beyond the identification assumptions.** IV/LATE assumes exclusion restriction and monotonicity; Criteo's anonymized covariates exhibit small residual arm shifts at n = 13.98M; DiD assumes parallel trends; Synthetic Control assumes no unmodeled California-specific shocks after 1989; RDD identifies a local effect right at the age-21 cutoff.
 - **Raw datasets are not committed** (`data/` is gitignored). Attribution:
   - Diemert, Betlei, Renaudin, Amini (2018), *A Large Scale Benchmark for Uplift Modeling*, AdKDD. Downloaded via Hugging Face mirror (`criteo/criteo-uplift`).
   - Kevin Hillstrom (2008), *MineThatData E-Mail Analytics and Data Mining Challenge*.
+  - Abadie, Diamond, Hainmueller (2010), *Synthetic Control Methods for Comparative Case Studies*, JASA (`smoking.csv`); Carpenter & Dobkin (2009), *The Effect of Alcohol Consumption on Mortality*, AEJ (`drinking.csv`); Facure *Causal Inference for the Brave and True* (`billboard_impact.csv`).
