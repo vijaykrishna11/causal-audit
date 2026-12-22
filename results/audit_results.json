@@ -1,0 +1,392 @@
+{
+  "criteo": {
+    "dataset": "criteo_uplift_v2.1",
+    "total_rows": 13979592,
+    "integrity": {
+      "bad_treatment_values": 0,
+      "bad_exposure_values": 0,
+      "conversion_without_visit": 0
+    },
+    "srm": {
+      "arms": [
+        "0",
+        "1"
+      ],
+      "observed_counts": {
+        "0": 2096937,
+        "1": 11882655
+      },
+      "observed_shares": {
+        "0": 0.15,
+        "1": 0.85
+      },
+      "expected_shares": {
+        "0": 0.15,
+        "1": 0.85
+      },
+      "total_n": 13979592,
+      "chi2_stat": 0.0,
+      "p_value": 0.9989242531217909,
+      "alpha": 0.001,
+      "srm_detected": false,
+      "status": "PASS",
+      "note": "Criteo Uplift v2.1 is documented as approximately 85% treatment / 15% control. At ~14M rows, even a 0.004 deviation (e.g. 0.846 vs 0.850) produces a huge chi-square stat and tiny p-value \u2014 inspect absolute share delta alongside p-value."
+    },
+    "arms": [
+      {
+        "treatment": 0,
+        "n": 2096937,
+        "exposure_count": 0,
+        "exposure_rate": 0.0,
+        "visit_count": 80105,
+        "visit_rate": 0.038201,
+        "conversion_count": 4063,
+        "conversion_rate": 0.001938
+      },
+      {
+        "treatment": 1,
+        "n": 11882655,
+        "exposure_count": 428212,
+        "exposure_rate": 0.036037,
+        "visit_count": 576824,
+        "visit_rate": 0.048543,
+        "conversion_count": 36711,
+        "conversion_rate": 0.003089
+      }
+    ],
+    "non_compliance": {
+      "ctrl_exposed_count": 0,
+      "one_sided_noncompliance": true,
+      "treat_exposure_rate": 0.036037,
+      "matrix": [
+        {
+          "treatment": 0,
+          "exposure": 0,
+          "n": 2096937,
+          "visit_rate": 0.038201,
+          "conversion_rate": 0.001938
+        },
+        {
+          "treatment": 1,
+          "exposure": 0,
+          "n": 11454443,
+          "visit_rate": 0.034861,
+          "conversion_rate": 0.001194
+        },
+        {
+          "treatment": 1,
+          "exposure": 1,
+          "n": 428212,
+          "visit_rate": 0.414538,
+          "conversion_rate": 0.053784
+        }
+      ]
+    },
+    "balance": {
+      "smd_threshold": 0.1,
+      "max_abs_smd": 0.048836,
+      "n_imbalanced": 0,
+      "status": "PASS",
+      "features": [
+        {
+          "feature": "f3",
+          "mean_treat": 4.169412,
+          "mean_ctrl": 4.232821,
+          "diff": -0.063409,
+          "smd": -0.048836,
+          "abs_smd": 0.048836,
+          "imbalanced": false
+        },
+        {
+          "feature": "f6",
+          "mean_treat": -4.182792,
+          "mean_ctrl": -3.99988,
+          "diff": -0.182913,
+          "smd": -0.040448,
+          "abs_smd": 0.040448,
+          "imbalanced": false
+        },
+        {
+          "feature": "f5",
+          "mean_treat": 4.026602,
+          "mean_ctrl": 4.039339,
+          "diff": -0.012736,
+          "smd": -0.030557,
+          "abs_smd": 0.030557,
+          "imbalanced": false
+        },
+        {
+          "feature": "f9",
+          "mean_treat": 16.052589,
+          "mean_ctrl": 15.886253,
+          "diff": 0.166336,
+          "smd": 0.024001,
+          "abs_smd": 0.024001,
+          "imbalanced": false
+        },
+        {
+          "feature": "f1",
+          "mean_treat": 10.070337,
+          "mean_ctrl": 10.067935,
+          "diff": 0.002401,
+          "smd": 0.023994,
+          "abs_smd": 0.023994,
+          "imbalanced": false
+        },
+        {
+          "feature": "f8",
+          "mean_treat": 3.933392,
+          "mean_ctrl": 3.934652,
+          "diff": -0.00126,
+          "smd": -0.022433,
+          "abs_smd": 0.022433,
+          "imbalanced": false
+        },
+        {
+          "feature": "f7",
+          "mean_treat": 5.105555,
+          "mean_ctrl": 5.080284,
+          "diff": 0.025271,
+          "smd": 0.02127,
+          "abs_smd": 0.02127,
+          "imbalanced": false
+        },
+        {
+          "feature": "f10",
+          "mean_treat": 5.33366,
+          "mean_ctrl": 5.331898,
+          "diff": 0.001762,
+          "smd": 0.010563,
+          "abs_smd": 0.010563,
+          "imbalanced": false
+        },
+        {
+          "feature": "f4",
+          "mean_treat": 10.339245,
+          "mean_ctrl": 10.336526,
+          "diff": 0.00272,
+          "smd": 0.007966,
+          "abs_smd": 0.007966,
+          "imbalanced": false
+        },
+        {
+          "feature": "f0",
+          "mean_treat": 19.614755,
+          "mean_ctrl": 19.651705,
+          "diff": -0.03695,
+          "smd": -0.006866,
+          "abs_smd": 0.006866,
+          "imbalanced": false
+        },
+        {
+          "feature": "f2",
+          "mean_treat": 8.446302,
+          "mean_ctrl": 8.448173,
+          "diff": -0.001872,
+          "smd": -0.006241,
+          "abs_smd": 0.006241,
+          "imbalanced": false
+        },
+        {
+          "feature": "f11",
+          "mean_treat": -0.170985,
+          "mean_ctrl": -0.170868,
+          "diff": -0.000117,
+          "smd": -0.00516,
+          "abs_smd": 0.00516,
+          "imbalanced": false
+        }
+      ]
+    }
+  },
+  "hillstrom": {
+    "dataset": "hillstrom_minethatdata",
+    "total_rows": 64000,
+    "srm": {
+      "arms": [
+        "Mens E-Mail",
+        "Womens E-Mail",
+        "No E-Mail"
+      ],
+      "observed_counts": {
+        "Mens E-Mail": 21307,
+        "Womens E-Mail": 21387,
+        "No E-Mail": 21306
+      },
+      "observed_shares": {
+        "Mens E-Mail": 0.332922,
+        "Womens E-Mail": 0.334172,
+        "No E-Mail": 0.332906
+      },
+      "expected_shares": {
+        "Mens E-Mail": 0.333333,
+        "Womens E-Mail": 0.333333,
+        "No E-Mail": 0.333333
+      },
+      "total_n": 64000,
+      "chi2_stat": 0.2025,
+      "p_value": 0.9036929575604196,
+      "alpha": 0.001,
+      "srm_detected": false,
+      "status": "PASS"
+    },
+    "arms": [
+      {
+        "segment": "Mens E-Mail",
+        "n": 21307,
+        "visit_rate": 0.182757,
+        "conversion_rate": 0.012531,
+        "mean_spend": 1.4226,
+        "std_spend": 17.7542,
+        "n_buyers": 267
+      },
+      {
+        "segment": "No E-Mail",
+        "n": 21306,
+        "visit_rate": 0.106167,
+        "conversion_rate": 0.005726,
+        "mean_spend": 0.6528,
+        "std_spend": 11.5882,
+        "n_buyers": 122
+      },
+      {
+        "segment": "Womens E-Mail",
+        "n": 21387,
+        "visit_rate": 0.1514,
+        "conversion_rate": 0.008837,
+        "mean_spend": 1.0772,
+        "std_spend": 15.1161,
+        "n_buyers": 189
+      }
+    ],
+    "balance": {
+      "mens_vs_control": {
+        "treat_arm": "Mens E-Mail",
+        "ctrl_arm": "No E-Mail",
+        "n_treat": 21307,
+        "n_ctrl": 21306,
+        "smd_threshold": 0.1,
+        "max_abs_smd": 0.007613,
+        "n_imbalanced": 0,
+        "status": "PASS",
+        "features": [
+          {
+            "feature": "history",
+            "mean_treat": 242.835931,
+            "mean_ctrl": 240.882653,
+            "diff": 1.953278,
+            "smd": 0.007613,
+            "abs_smd": 0.007613,
+            "imbalanced": false
+          },
+          {
+            "feature": "womens",
+            "mean_treat": 0.551415,
+            "mean_ctrl": 0.547639,
+            "diff": 0.003776,
+            "smd": 0.007589,
+            "abs_smd": 0.007589,
+            "imbalanced": false
+          },
+          {
+            "feature": "recency",
+            "mean_treat": 5.773642,
+            "mean_ctrl": 5.749695,
+            "diff": 0.023948,
+            "smd": 0.006832,
+            "abs_smd": 0.006832,
+            "imbalanced": false
+          },
+          {
+            "feature": "mens",
+            "mean_treat": 0.550946,
+            "mean_ctrl": 0.553224,
+            "diff": -0.002279,
+            "smd": -0.004582,
+            "abs_smd": 0.004582,
+            "imbalanced": false
+          },
+          {
+            "feature": "newbie",
+            "mean_treat": 0.501525,
+            "mean_ctrl": 0.501971,
+            "diff": -0.000446,
+            "smd": -0.000892,
+            "abs_smd": 0.000892,
+            "imbalanced": false
+          }
+        ]
+      },
+      "womens_vs_control": {
+        "treat_arm": "Womens E-Mail",
+        "ctrl_arm": "No E-Mail",
+        "n_treat": 21387,
+        "n_ctrl": 21306,
+        "smd_threshold": 0.1,
+        "max_abs_smd": 0.008631,
+        "n_imbalanced": 0,
+        "status": "PASS",
+        "features": [
+          {
+            "feature": "mens",
+            "mean_treat": 0.548932,
+            "mean_ctrl": 0.553224,
+            "diff": -0.004293,
+            "smd": -0.008631,
+            "abs_smd": 0.008631,
+            "imbalanced": false
+          },
+          {
+            "feature": "history",
+            "mean_treat": 242.536633,
+            "mean_ctrl": 240.882653,
+            "diff": 1.65398,
+            "smd": 0.006511,
+            "abs_smd": 0.006511,
+            "imbalanced": false
+          },
+          {
+            "feature": "recency",
+            "mean_treat": 5.76785,
+            "mean_ctrl": 5.749695,
+            "diff": 0.018155,
+            "smd": 0.00518,
+            "abs_smd": 0.00518,
+            "imbalanced": false
+          },
+          {
+            "feature": "womens",
+            "mean_treat": 0.550101,
+            "mean_ctrl": 0.547639,
+            "diff": 0.002461,
+            "smd": 0.004946,
+            "abs_smd": 0.004946,
+            "imbalanced": false
+          },
+          {
+            "feature": "newbie",
+            "mean_treat": 0.50325,
+            "mean_ctrl": 0.501971,
+            "diff": 0.001278,
+            "smd": 0.002557,
+            "abs_smd": 0.002557,
+            "imbalanced": false
+          }
+        ]
+      }
+    },
+    "spend_diagnostics": {
+      "pct_zero": 0.990969,
+      "n_buyers": 578,
+      "mean_all": 1.0509,
+      "std_all": 15.0364,
+      "skewness_all": 20.59,
+      "kurtosis_all": 510.95,
+      "p99_all": 0.0,
+      "p999_all": 243.66,
+      "max_all": 499.0,
+      "mean_buyers": 116.3635,
+      "median_buyers": 80.795
+    }
+  }
+}

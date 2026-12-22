@@ -1,0 +1,22 @@
+# Raw & processed datasets (never commit external datasets)
+data/
+*.csv
+*.csv.gz
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# Python / env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

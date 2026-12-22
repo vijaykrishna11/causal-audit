@@ -1,0 +1,52 @@
+seed: 20261221
+
+datasets:
+  criteo:
+    url: "https://huggingface.co/datasets/criteo/criteo-uplift/resolve/main/criteo-research-uplift-v2.1.csv.gz"
+    raw_filename: "criteo-research-uplift-v2.1.csv.gz"
+    parquet_filename: "criteo_uplift.parquet"
+    # Official documented randomization share in Criteo Uplift v2.1 (~85% treatment / 15% control)
+    expected_treatment_prob: 0.85
+    # Exact check uses empirical vs expected plus a note on known dataset design
+    features: ["f0", "f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11"]
+    treatment_col: "treatment"
+    exposure_col: "exposure"
+    outcomes: ["visit", "conversion"]
+
+  hillstrom:
+    url: "http://www.minethatdata.com/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv"
+    raw_filename: "hillstrom_email_analytics.csv"
+    parquet_filename: "hillstrom.parquet"
+    expected_arms:
+      "Mens E-Mail": 0.3333333333
+      "Womens E-Mail": 0.3333333333
+      "No E-Mail": 0.3333333333
+
+audit:
+  srm_alpha: 0.001
+  smd_threshold: 0.10
+
+inference:
+  bootstrap_reps_hillstrom: 2000
+  bootstrap_reps_criteo: 500
+  # Sample size for computationally intensive Criteo bootstrap / CUPAC CV (all ~14M rows used for exact SQL ITT/IV/SRM/SMD!)
+  criteo_cupac_sample_n: 500000
+  sequential:
+    # A/A simulation checking naive peeking vs mSPRT always-valid boundary
+    n_experiments: 400
+    n_per_arm: 5000
+    n_looks: 20
+    alpha: 0.05
+    msprt_tau: 0.05
+
+uplift:
+  # Stratified sample from full ~14M rows for meta-learner benchmarking (fit/val/test all strictly separated)
+  criteo_sample_n: 1000000
+  outcome: "visit"
+  train_frac: 0.50
+  val_frac: 0.20
+  test_frac: 0.30
+  bootstrap_reps: 300
+  deciles: 10
+  # Fixed random seed for synthetic ground-truth DGP validation
+  synthetic_n: 40000

@@ -1,0 +1,132 @@
+{
+  "datasets": {
+    "criteo": {
+      "source_url": "https://huggingface.co/datasets/criteo/criteo-uplift/resolve/main/criteo-research-uplift-v2.1.csv.gz",
+      "raw_bytes": 311422618,
+      "raw_sha256": "2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc",
+      "download_cached": false,
+      "download_elapsed_s": 2.53,
+      "ingest": {
+        "raw_file": "criteo-research-uplift-v2.1.csv.gz",
+        "parquet_file": "criteo_uplift.parquet",
+        "parquet_bytes": 185673795,
+        "rows": 13979592,
+        "columns": [
+          "f0",
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "f7",
+          "f8",
+          "f9",
+          "f10",
+          "f11",
+          "treatment",
+          "conversion",
+          "visit",
+          "exposure"
+        ],
+        "extra_columns": [],
+        "dtypes": {
+          "f0": "DOUBLE",
+          "f1": "DOUBLE",
+          "f2": "DOUBLE",
+          "f3": "DOUBLE",
+          "f4": "DOUBLE",
+          "f5": "DOUBLE",
+          "f6": "DOUBLE",
+          "f7": "DOUBLE",
+          "f8": "DOUBLE",
+          "f9": "DOUBLE",
+          "f10": "DOUBLE",
+          "f11": "DOUBLE",
+          "treatment": "BIGINT",
+          "conversion": "BIGINT",
+          "visit": "BIGINT",
+          "exposure": "BIGINT"
+        },
+        "null_counts": {
+          "f0": 0,
+          "f1": 0,
+          "f2": 0,
+          "f3": 0,
+          "f4": 0,
+          "f5": 0,
+          "f6": 0,
+          "f7": 0,
+          "f8": 0,
+          "f9": 0,
+          "f10": 0,
+          "f11": 0,
+          "treatment": 0,
+          "conversion": 0,
+          "visit": 0,
+          "exposure": 0
+        },
+        "total_nulls": 0,
+        "elapsed_s": 9.1
+      }
+    },
+    "hillstrom": {
+      "source_url": "http://www.minethatdata.com/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv",
+      "raw_bytes": 3964977,
+      "raw_sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+      "download_cached": false,
+      "download_elapsed_s": 0.38,
+      "ingest": {
+        "raw_file": "hillstrom_email_analytics.csv",
+        "parquet_file": "hillstrom.parquet",
+        "parquet_bytes": 332405,
+        "rows": 64000,
+        "columns": [
+          "recency",
+          "history_segment",
+          "history",
+          "mens",
+          "womens",
+          "zip_code",
+          "newbie",
+          "channel",
+          "segment",
+          "visit",
+          "conversion",
+          "spend"
+        ],
+        "extra_columns": [],
+        "dtypes": {
+          "recency": "BIGINT",
+          "history_segment": "VARCHAR",
+          "history": "DOUBLE",
+          "mens": "BIGINT",
+          "womens": "BIGINT",
+          "zip_code": "VARCHAR",
+          "newbie": "BIGINT",
+          "channel": "VARCHAR",
+          "segment": "VARCHAR",
+          "visit": "BIGINT",
+          "conversion": "BIGINT",
+          "spend": "DOUBLE"
+        },
+        "null_counts": {
+          "recency": 0,
+          "history_segment": 0,
+          "history": 0,
+          "mens": 0,
+          "womens": 0,
+          "zip_code": 0,
+          "newbie": 0,
+          "channel": 0,
+          "segment": 0,
+          "visit": 0,
+          "conversion": 0,
+          "spend": 0
+        },
+        "total_nulls": 0,
+        "elapsed_s": 0.1
+      }
+    }
+  }
+}

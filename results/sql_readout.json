@@ -1,0 +1,442 @@
+{
+  "criteo": {
+    "arm_summary": [
+      {
+        "treatment": 0,
+        "n_users": 2096937,
+        "arm_share": 0.15,
+        "n_exposed": 0.0,
+        "exposure_rate": 0.0,
+        "n_visits": 80105.0,
+        "visit_rate": 0.038201,
+        "n_conversions": 4063.0,
+        "conversion_rate": 0.001938,
+        "conv_without_visit": 0.0
+      },
+      {
+        "treatment": 1,
+        "n_users": 11882655,
+        "arm_share": 0.85,
+        "n_exposed": 428212.0,
+        "exposure_rate": 0.036037,
+        "n_visits": 576824.0,
+        "visit_rate": 0.048543,
+        "n_conversions": 36711.0,
+        "conversion_rate": 0.003089,
+        "conv_without_visit": 0.0
+      }
+    ],
+    "exposure_compliance": [
+      {
+        "treatment": 0,
+        "exposure": 0,
+        "n_users": 2096937,
+        "share_within_arm": 1.0,
+        "visit_rate": 0.038201,
+        "conversion_rate": 0.001938
+      },
+      {
+        "treatment": 1,
+        "exposure": 0,
+        "n_users": 11454443,
+        "share_within_arm": 0.963963,
+        "visit_rate": 0.034861,
+        "conversion_rate": 0.001194
+      },
+      {
+        "treatment": 1,
+        "exposure": 1,
+        "n_users": 428212,
+        "share_within_arm": 0.036037,
+        "visit_rate": 0.414538,
+        "conversion_rate": 0.053784
+      }
+    ],
+    "feature_balance": [
+      {
+        "feature": "f3",
+        "mean_ctrl": 4.232821,
+        "mean_treat": 4.169412,
+        "diff": -0.063409,
+        "smd": -0.048836
+      },
+      {
+        "feature": "f6",
+        "mean_ctrl": -3.99988,
+        "mean_treat": -4.182792,
+        "diff": -0.182913,
+        "smd": -0.040448
+      },
+      {
+        "feature": "f5",
+        "mean_ctrl": 4.039339,
+        "mean_treat": 4.026602,
+        "diff": -0.012736,
+        "smd": -0.030557
+      },
+      {
+        "feature": "f9",
+        "mean_ctrl": 15.886253,
+        "mean_treat": 16.052589,
+        "diff": 0.166336,
+        "smd": 0.024001
+      },
+      {
+        "feature": "f1",
+        "mean_ctrl": 10.067935,
+        "mean_treat": 10.070337,
+        "diff": 0.002401,
+        "smd": 0.023994
+      },
+      {
+        "feature": "f8",
+        "mean_ctrl": 3.934652,
+        "mean_treat": 3.933392,
+        "diff": -0.00126,
+        "smd": -0.022433
+      },
+      {
+        "feature": "f7",
+        "mean_ctrl": 5.080284,
+        "mean_treat": 5.105555,
+        "diff": 0.025271,
+        "smd": 0.02127
+      },
+      {
+        "feature": "f10",
+        "mean_ctrl": 5.331898,
+        "mean_treat": 5.33366,
+        "diff": 0.001762,
+        "smd": 0.010563
+      },
+      {
+        "feature": "f4",
+        "mean_ctrl": 10.336526,
+        "mean_treat": 10.339245,
+        "diff": 0.00272,
+        "smd": 0.007966
+      },
+      {
+        "feature": "f0",
+        "mean_ctrl": 19.651705,
+        "mean_treat": 19.614755,
+        "diff": -0.03695,
+        "smd": -0.006866
+      },
+      {
+        "feature": "f2",
+        "mean_ctrl": 8.448173,
+        "mean_treat": 8.446302,
+        "diff": -0.001872,
+        "smd": -0.006241
+      },
+      {
+        "feature": "f11",
+        "mean_ctrl": -0.170868,
+        "mean_treat": -0.170985,
+        "diff": -0.000117,
+        "smd": -0.00516
+      }
+    ],
+    "itt_and_iv_sql": [
+      {
+        "first_stage_compliance": 0.036037,
+        "itt_visit": 0.010342,
+        "late_iv_visit": 0.286996,
+        "itt_conversion": 0.001152,
+        "late_iv_conversion": 0.031964
+      }
+    ],
+    "f0_quantile_hte": [
+      {
+        "f0_quintile": 1,
+        "f0_min": 12.6164,
+        "f0_max": 12.6164,
+        "n_rows": 2795919,
+        "visit_ctrl": 0.050985,
+        "visit_treat": 0.053641,
+        "itt_visit_diff": 0.002656,
+        "exposure_rate_treat": 0.007028
+      },
+      {
+        "f0_quintile": 2,
+        "f0_min": 12.6164,
+        "f0_max": 18.127,
+        "n_rows": 2795919,
+        "visit_ctrl": 0.078978,
+        "visit_treat": 0.114835,
+        "itt_visit_diff": 0.035857,
+        "exposure_rate_treat": 0.132123
+      },
+      {
+        "f0_quintile": 3,
+        "f0_min": 18.127,
+        "f0_max": 22.7708,
+        "n_rows": 2795918,
+        "visit_ctrl": 0.034472,
+        "visit_treat": 0.043065,
+        "itt_visit_diff": 0.008593,
+        "exposure_rate_treat": 0.028027
+      },
+      {
+        "f0_quintile": 4,
+        "f0_min": 22.7708,
+        "f0_max": 24.8333,
+        "n_rows": 2795918,
+        "visit_ctrl": 0.015737,
+        "visit_treat": 0.01779,
+        "itt_visit_diff": 0.002053,
+        "exposure_rate_treat": 0.007852
+      },
+      {
+        "f0_quintile": 5,
+        "f0_min": 24.8333,
+        "f0_max": 26.7453,
+        "n_rows": 2795918,
+        "visit_ctrl": 0.012381,
+        "visit_treat": 0.012929,
+        "itt_visit_diff": 0.000548,
+        "exposure_rate_treat": 0.004479
+      }
+    ]
+  },
+  "hillstrom": {
+    "arm_summary": [
+      {
+        "segment": "Mens E-Mail",
+        "n_customers": 21307,
+        "arm_share": 0.332922,
+        "visit_rate": 0.182757,
+        "conversion_rate": 0.012531,
+        "avg_spend_all": 1.4226,
+        "pct_positive_spend": 0.012531,
+        "max_spend": 499.0,
+        "avg_spend_among_buyers": 113.53,
+        "avg_prior_history": 242.84,
+        "avg_recency": 5.774
+      },
+      {
+        "segment": "No E-Mail",
+        "n_customers": 21306,
+        "arm_share": 0.332906,
+        "visit_rate": 0.106167,
+        "conversion_rate": 0.005726,
+        "avg_spend_all": 0.6528,
+        "pct_positive_spend": 0.005726,
+        "max_spend": 499.0,
+        "avg_spend_among_buyers": 114.0,
+        "avg_prior_history": 240.88,
+        "avg_recency": 5.75
+      },
+      {
+        "segment": "Womens E-Mail",
+        "n_customers": 21387,
+        "arm_share": 0.334172,
+        "visit_rate": 0.1514,
+        "conversion_rate": 0.008837,
+        "avg_spend_all": 1.0772,
+        "pct_positive_spend": 0.008837,
+        "max_spend": 499.0,
+        "avg_spend_among_buyers": 121.89,
+        "avg_prior_history": 242.54,
+        "avg_recency": 5.768
+      }
+    ],
+    "channel_subgroup_lift": [
+      {
+        "channel": "Multichannel",
+        "segment": "Mens E-Mail",
+        "n_customers": 2577,
+        "visit_rate": 0.211486,
+        "visit_lift_vs_ctrl": 0.082937,
+        "conversion_rate": 0.017074,
+        "conv_lift_vs_ctrl": 0.010167,
+        "avg_spend": 1.8249,
+        "spend_lift_vs_ctrl": 1.2091
+      },
+      {
+        "channel": "Multichannel",
+        "segment": "Womens E-Mail",
+        "n_customers": 2579,
+        "visit_rate": 0.175649,
+        "visit_lift_vs_ctrl": 0.0471,
+        "conversion_rate": 0.013959,
+        "conv_lift_vs_ctrl": 0.007052,
+        "avg_spend": 1.7733,
+        "spend_lift_vs_ctrl": 1.1575
+      },
+      {
+        "channel": "Phone",
+        "segment": "Mens E-Mail",
+        "n_customers": 9240,
+        "visit_rate": 0.162771,
+        "visit_lift_vs_ctrl": 0.075604,
+        "conversion_rate": 0.010823,
+        "conv_lift_vs_ctrl": 0.005462,
+        "avg_spend": 1.2085,
+        "spend_lift_vs_ctrl": 0.5641
+      },
+      {
+        "channel": "Phone",
+        "segment": "Womens E-Mail",
+        "n_customers": 9454,
+        "visit_rate": 0.131796,
+        "visit_lift_vs_ctrl": 0.04463,
+        "conversion_rate": 0.007087,
+        "conv_lift_vs_ctrl": 0.001726,
+        "avg_spend": 0.8769,
+        "spend_lift_vs_ctrl": 0.2325
+      },
+      {
+        "channel": "Web",
+        "segment": "Mens E-Mail",
+        "n_customers": 9490,
+        "visit_rate": 0.194415,
+        "visit_lift_vs_ctrl": 0.075563,
+        "conversion_rate": 0.012961,
+        "conv_lift_vs_ctrl": 0.0072,
+        "avg_spend": 1.5218,
+        "spend_lift_vs_ctrl": 0.8504
+      },
+      {
+        "channel": "Web",
+        "segment": "Womens E-Mail",
+        "n_customers": 9354,
+        "visit_rate": 0.164529,
+        "visit_lift_vs_ctrl": 0.045677,
+        "conversion_rate": 0.009194,
+        "conv_lift_vs_ctrl": 0.003433,
+        "avg_spend": 1.0877,
+        "spend_lift_vs_ctrl": 0.4163
+      }
+    ],
+    "history_segment_lift": [
+      {
+        "history_segment": "1) $0 - $100",
+        "segment": "Mens E-Mail",
+        "n_customers": 7724,
+        "visit_rate": 0.153418,
+        "visit_lift_vs_ctrl": 0.068552,
+        "avg_spend": 1.0552,
+        "spend_lift_vs_ctrl": 0.5383
+      },
+      {
+        "history_segment": "1) $0 - $100",
+        "segment": "Womens E-Mail",
+        "n_customers": 7634,
+        "visit_rate": 0.131648,
+        "visit_lift_vs_ctrl": 0.046782,
+        "avg_spend": 1.1427,
+        "spend_lift_vs_ctrl": 0.6258
+      },
+      {
+        "history_segment": "2) $100 - $200",
+        "segment": "Mens E-Mail",
+        "n_customers": 4691,
+        "visit_rate": 0.160094,
+        "visit_lift_vs_ctrl": 0.06911,
+        "avg_spend": 1.1271,
+        "spend_lift_vs_ctrl": 0.7042
+      },
+      {
+        "history_segment": "2) $100 - $200",
+        "segment": "Womens E-Mail",
+        "n_customers": 4727,
+        "visit_rate": 0.133488,
+        "visit_lift_vs_ctrl": 0.042504,
+        "avg_spend": 0.8813,
+        "spend_lift_vs_ctrl": 0.4584
+      },
+      {
+        "history_segment": "3) $200 - $350",
+        "segment": "Mens E-Mail",
+        "n_customers": 4090,
+        "visit_rate": 0.210758,
+        "visit_lift_vs_ctrl": 0.084398,
+        "avg_spend": 1.4695,
+        "spend_lift_vs_ctrl": 0.5366
+      },
+      {
+        "history_segment": "3) $200 - $350",
+        "segment": "Womens E-Mail",
+        "n_customers": 4155,
+        "visit_rate": 0.162455,
+        "visit_lift_vs_ctrl": 0.036095,
+        "avg_spend": 0.6097,
+        "spend_lift_vs_ctrl": -0.3231
+      },
+      {
+        "history_segment": "4) $350 - $500",
+        "segment": "Mens E-Mail",
+        "n_customers": 2097,
+        "visit_rate": 0.23939,
+        "visit_lift_vs_ctrl": 0.089201,
+        "avg_spend": 2.5792,
+        "spend_lift_vs_ctrl": 1.5689
+      },
+      {
+        "history_segment": "4) $350 - $500",
+        "segment": "Womens E-Mail",
+        "n_customers": 2188,
+        "visit_rate": 0.190585,
+        "visit_lift_vs_ctrl": 0.040397,
+        "avg_spend": 0.9094,
+        "spend_lift_vs_ctrl": -0.1009
+      },
+      {
+        "history_segment": "5) $500 - $750",
+        "segment": "Mens E-Mail",
+        "n_customers": 1597,
+        "visit_rate": 0.208516,
+        "visit_lift_vs_ctrl": 0.098952,
+        "avg_spend": 1.6419,
+        "spend_lift_vs_ctrl": 1.103
+      },
+      {
+        "history_segment": "5) $500 - $750",
+        "segment": "Womens E-Mail",
+        "n_customers": 1662,
+        "visit_rate": 0.175692,
+        "visit_lift_vs_ctrl": 0.066128,
+        "avg_spend": 1.8245,
+        "spend_lift_vs_ctrl": 1.2857
+      },
+      {
+        "history_segment": "6) $750 - $1,000",
+        "segment": "Mens E-Mail",
+        "n_customers": 644,
+        "visit_rate": 0.215839,
+        "visit_lift_vs_ctrl": 0.061498,
+        "avg_spend": 1.8837,
+        "spend_lift_vs_ctrl": 1.5341
+      },
+      {
+        "history_segment": "6) $750 - $1,000",
+        "segment": "Womens E-Mail",
+        "n_customers": 593,
+        "visit_rate": 0.209106,
+        "visit_lift_vs_ctrl": 0.054765,
+        "avg_spend": 0.9978,
+        "spend_lift_vs_ctrl": 0.6483
+      },
+      {
+        "history_segment": "7) $1,000 +",
+        "segment": "Mens E-Mail",
+        "n_customers": 464,
+        "visit_rate": 0.262931,
+        "visit_lift_vs_ctrl": 0.097066,
+        "avg_spend": 3.4919,
+        "spend_lift_vs_ctrl": 1.3221
+      },
+      {
+        "history_segment": "7) $1,000 +",
+        "segment": "Womens E-Mail",
+        "n_customers": 428,
+        "visit_rate": 0.219626,
+        "visit_lift_vs_ctrl": 0.053761,
+        "avg_spend": 4.6766,
+        "spend_lift_vs_ctrl": 2.5068
+      }
+    ]
+  }
+}
