@@ -1,3 +1,6 @@
+<!-- Portfolio visual header: insert at top of README.md, above existing title. Keep existing content below. -->
+![CausalAudit](docs/assets/banner.svg)
+
 # CausalAudit
 
 [![CI](https://github.com/vijaykrishna11/causal-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/vijaykrishna11/causal-audit/actions/workflows/ci.yml)
