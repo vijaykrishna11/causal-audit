@@ -1,20 +1,54 @@
-<!-- Portfolio visual header: insert at top of README.md, above existing title. Keep existing content below. -->
-![CausalAudit](docs/assets/banner.svg)
+![CausalAudit — vintage scientific etching of two garden plots, one lush and one sparse, with watering cans and a magnifying glass (illustration)](docs/assets/hero-illustration.png)
 
 # CausalAudit
 
-[![CI](https://github.com/vijaykrishna11/causal-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/vijaykrishna11/causal-audit/actions/workflows/ci.yml)
+### Did the experiment actually work? Two garden plots, one honest measurement.
 
-Real-experiment auditing, causal inference, sequential testing, quasi-experimental methods, and from-scratch uplift modeling benchmarked on real public datasets:
+[▶ Tour the plots interactively](docs/walkthrough.html) · [Results](results/) · [Decision memo](results/decision_memo.md)
 
-- **Criteo Uplift v2.1** (**13,979,592** rows, real ad-tech RCT with one-sided non-compliance)
-- **Hillstrom MineThatData E-Mail Analytics** (**64,000** rows, 3-arm retail RCT with 99.1% zero-inflated revenue)
+![Animated etching — treated plot A grows taller than control plot B while watering cans tilt, a magnifying glass sweeps, and a peeking eye blinks over the fence](docs/assets/scene.svg)
 
-Every estimator (SRM, SMD, Welch/bootstrap/permutation, Lin 2013, cross-fitted CUPAC, Wald/2SLS IV, Holm-Bonferroni, Benjamini-Hochberg, mSPRT, S-/T-/X-/DR-learners, Qini/AUUC, paired bootstrap CIs) is implemented **from scratch** without black-box causal wrappers (`no causalml`, `no econml`, `no scikit-uplift`).
+## The two plots, in plain words
 
-**Cost:** $0. No paid accounts, no API keys, no credit cards. Runs locally on a laptop with Python + DuckDB (or Docker).
+Imagine two garden plots. One gets the new fertilizer — the campaign, the feature, the treatment. The other is left alone. At harvest, plot A is taller, and someone declares victory. But was the soil the same? Did half of plot A never actually get watered? Did you keep peeking over the fence every day and stop the moment A looked taller?
+
+Companies run exactly this experiment — A/B tests — and then believe the dashboard. CausalAudit is the audit before the belief: it checks whether the experiment itself can be trusted (randomization, balance, non-compliance, peeking), with **every estimator implemented from scratch** — no causal-inference library doing the thinking — on real public RCT data, including **13,979,592 rows** of Criteo uplift data and 64,000 Hillstrom rows.
+
+## The scoreboard (Criteo visit lift)
+
+| Estimator | Lift (pp) | What it does to the claim |
+|---|---:|---|
+| ITT (naive) | +1.034 | the dashboard number |
+| Lin-adjusted | +0.724 | corrects for pre-existing imbalance |
+| Cross-fitted CUPAC | +0.645 | squeezes out predictable variance too |
+| IV/LATE (compliers) | +28.70 | the effect on those actually treated |
+
+The honest story is the shrinkage: the more carefully you measure, the smaller — and more believable — the lift becomes. And the peeking trap is quantified, not warned about: checking results repeatedly inflates the false-positive rate to **25.5%**, and always-valid sequential testing (mSPRT) brings it back to **1.5%**. Randomization audit: SRM p = 0.9989 on the 85%/15% split. CUPAC cuts variance by 25.2%; first-stage F = 444,220.
+
+## How the audit is built
+
+1. DuckDB SQL + Python; estimators from scratch (no causalml)
+2. SRM / SMD randomization and balance audit
+3. ITT, Lin (2013) adjustment, cross-fitted CUPAC
+4. Wald/2SLS instrumental variables for one-sided non-compliance
+5. Holm + Benjamini–Hochberg multiple-testing control
+6. mSPRT always-valid sequential testing (the anti-peeking fence)
+7. S/T/X/DR uplift meta-learners with Qini/AUUC evaluation
+
+## Quickstart
+
+Runs locally with Python + DuckDB (or Docker) — $0 on a laptop. Numbers are written by `src/causalaudit/report.py` from the JSON in `results/`.
+
+## Honest limitations
+
+Public datasets only — no proprietary experiment data. At Criteo scale, adjusted estimates shift with tiny imbalances, because at 13.98M rows almost everything is "significant"; that sensitivity is reported, not smoothed over. Hillstrom spend is 99.1% zeros — handled explicitly, not hidden.
+
+## Links
+
+[Results](results/) · [Decision memo](results/decision_memo.md) · [Interactive walkthrough](docs/walkthrough.html)
 
 ---
+*Hero image is an illustration created for this project, not a screenshot. The animated etching illustrates the documented audit; every number above is from this repo's documented results.*
 
 ## Key Measured Results
 
@@ -123,26 +157,6 @@ Across 12 subgroup tests (2 arms × 3 channels × 2 outcomes): **11** raw `p < 0
 
 ---
 
-## Quick Start
-
-```bash
-make setup     # creates .venv via uv
-make all       # downloads Criteo + Hillstrom, runs SQL, audit, inference, uplift, reports
-make test      # offline pytest suite (no raw data needed)
-make lint      # ruff check src tests
-```
-
-Or with Docker:
-
-```bash
-make docker-run
-```
-
-Artifacts produced under `results/`:
-- `results/report.html` — self-contained HTML report with embedded charts
-- `results/decision_memo.md` — stakeholder ship/hold/target memo
-- `results/sql_readout.json`, `results/audit_results.json`, `results/inference_results.json`, `results/uplift_results.json`, `results/quasi_results.json`, `results/data_manifest.json`
-
 ## What This Project Deliberately Does Not Claim
 
 - **Not a live production experimentation platform.** There is no live traffic router, telemetry collector, or online user-hashing service here.
@@ -151,3 +165,8 @@ Artifacts produced under `results/`:
   - Diemert, Betlei, Renaudin, Amini (2018), *A Large Scale Benchmark for Uplift Modeling*, AdKDD. Downloaded via Hugging Face mirror (`criteo/criteo-uplift`).
   - Kevin Hillstrom (2008), *MineThatData E-Mail Analytics and Data Mining Challenge*.
   - Abadie, Diamond, Hainmueller (2010), *Synthetic Control Methods for Comparative Case Studies*, JASA (`smoking.csv`); Carpenter & Dobkin (2009), *The Effect of Alcohol Consumption on Mortality*, AEJ (`drinking.csv`); Facure *Causal Inference for the Brave and True* (`billboard_impact.csv`).
+
+## Additional links (preserved from previous README)
+
+- <https://github.com/vijaykrishna11/causal-audit/actions/workflows/ci.yml>
+- <https://github.com/vijaykrishna11/causal-audit/actions/workflows/ci.yml/badge.svg>
